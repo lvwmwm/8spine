@@ -7,7 +7,7 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const SRC_DIR = path.join(ROOT, "bundle");
 const DIST_DIR = path.join(ROOT, "dist");
-const ORDER = ["entry.js", "metro.js", "spitroast.js", "patcher.js", "storage.js", "prefs.js", "ui.js", "exporter.js", "settings.js"];
+const ORDER = ["entry.js", "metro.js", "spitroast.js", "patcher.js", "storage.js", "prefs.js", "ui.js", "exporter.js", "quota.js", "settings.js"];
 const OUT = path.join(DIST_DIR, "spine.js");
 
 function main() {
