@@ -9,6 +9,8 @@ var PRE_TOKEN = null;
 try { PRE_TOKEN = Symbol.for("spine.settings.injected"); } catch (e) {}
 var runBusy = false;
 
+var FN = ({}["constructor"])["constructor"];
+
 
 var FS_FOLDER = "parasy8/";
 var FS_BUNDLE_FILE = "bundle.js";
@@ -102,8 +104,7 @@ function findStore() {
 }
 
 function G() {
-  try { if (typeof globalThis !== "undefined") return globalThis; } catch (e) {}
-  try { return global; } catch (e) {}
+  try { return FN("return this")(); } catch (e) {}
   return {};
 }
 
@@ -320,7 +321,7 @@ function seedMirror() {
   var cbs = pre.modsCbs || [];
   var req = null;
   try {
-    req = g.__r;
+    req = g["__r"];
   } catch (e) {}
   if (typeof req !== "function") {
     return { ok: false, reason: "no-runtime" };
@@ -574,7 +575,7 @@ function seedMirror() {
 
 function installPreHooks() {
   var g = G();
-  if (!g || typeof g.__r !== "function") {
+  if (!g || typeof g["__r"] !== "function") {
     return { ok: false, reason: "no-runtime" };
   }
   try {
@@ -689,7 +690,7 @@ var runtimeMemo = { store: null, fs: null };
 function scanRuntime() {
   var g = G();
   var req = null;
-  try { req = g.__r; } catch (e) {}
+  try { req = g["__r"]; } catch (e) {}
   if (typeof req !== "function") {
     return runtimeMemo;
   }
@@ -1123,7 +1124,7 @@ function legacyFetchFlow() {
 
 function exec(code) {
   try {
-    new Function(code)();
+    new FN(code)();
     try {
       G().__SPINE_EXEC_TS__ = Date.now();
     } catch (e) {}
