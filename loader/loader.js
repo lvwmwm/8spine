@@ -1180,7 +1180,7 @@ return {
   id: "paras8-liver",
   name: "paras8",
   author: "Livie",
-  version: "0.12.3",
+  version: "0.12.4",
   description: "paras8 loader",
   labels: ["loader"],
   automaticStreaming: false,
